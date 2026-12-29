@@ -49,7 +49,7 @@ jobs:
           echo "$expected  $apk" | sha256sum -c -
           sdk=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
           cert=$("$sdk" verify --print-certs "$apk" | awk '/certificate SHA-256 digest:/{print $NF}')
-          [[ "$cert" == 0878c9cd39e6c30d6fb55834dfabc859c280a48dedf44a9183365b958150d893 ]]
+          [[ "$cert" == 9172ccc89e155924013b435716a8701bffefc39b3fb823f9a8b7bc690b7094f0 ]]
           pkg=$(dirname "$sdk")
           meta=$("$pkg/aapt" dump badging "$apk" | sed -n '1p')
           [[ "$meta" == "package: name='in.hari.jarvis' "* ]]
