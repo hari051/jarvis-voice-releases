@@ -1,0 +1,73 @@
+name: Publish verified Android APK
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'release/version'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: jarvis-android-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'hari051/jarvis-voice-releases' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Check out public release material
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble and verify the signed package
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(cat release/version)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
+          apk="Jarvis-Voice-$version.apk"
+          expected=$(cat release/sha256)
+          [[ "$expected" =~ ^[0-9a-f]{64}$ ]]
+          if [[ -f "release/$apk" ]]; then
+            cp "release/$apk" "$apk"
+          else
+            # The unchanged Vosk model accounts for most of the signed APK.
+            # Restore it byte for byte and check the entire original APK.
+            curl -fsSL --retry 3 --max-time 180 --proto '=https' --proto-redir '=https' \
+              https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip -o wake.zip
+            echo '30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498  wake.zip' | sha256sum -c -
+            cat release/before*.bin wake.zip release/after.bin > "$apk"
+          fi
+          echo "$expected  $apk" | sha256sum -c -
+          sdk=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -1)
+          cert=$("$sdk" verify --print-certs "$apk" | awk '/certificate SHA-256 digest:/{print $NF}')
+          [[ "$cert" == 0878c9cd39e6c30d6fb55834dfabc859c280a48dedf44a9183365b958150d893 ]]
+          pkg=$(dirname "$sdk")
+          meta=$("$pkg/aapt" dump badging "$apk" | sed -n '1p')
+          [[ "$meta" == "package: name='in.hari.jarvis' "* ]]
+          [[ "$meta" == *"versionName='$version'"* ]]
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+          echo "APK=$apk" >> "$GITHUB_ENV"
+          echo "CHECKSUM=$expected" >> "$GITHUB_ENV"
+      - name: Publish signed APK and check download metadata
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo=hari051/jarvis-voice-releases
+          tag="v$VERSION"
+          if ! gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
+            gh release create "$tag" "$APK" --repo "$repo" --target "$GITHUB_SHA" --latest \
+              --title "Jarvis Voice $VERSION" --notes-file release/notes.md
+          fi
+          gh api "repos/$repo/releases/latest" > "$RUNNER_TEMP/latest.json"
+          jq -e --arg tag "$tag" --arg apk "$APK" --arg hash "sha256:$CHECKSUM" \
+            '.tag_name==$tag and .draft==false and .prerelease==false and (.assets | any(.name==$apk and .state=="uploaded" and .digest==$hash))' \
+            "$RUNNER_TEMP/latest.json"
+          jq -r '.assets[].browser_download_url' "$RUNNER_TEMP/latest.json"
