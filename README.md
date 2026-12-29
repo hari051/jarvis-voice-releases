@@ -18,9 +18,20 @@ Opening Jarvis checks for a newer stable APK in the background. **Later** dismis
 
 No popup appears when up to date or if the check fails. The **Update** button remains available for a manual check. Keep Play Protect on.
 
-## Your apps in 2.3
+## New in 2.4
 
-On the Jarvis home screen, tap **Apps**. Look for the name and icon, then use the **ON / OFF** radio buttons to the right. Verify an ON choice with your phone. Select **ON only** to review access. New apps start OFF. Existing 2.2 selections stay in place for matching installations.
+If the prompt is missing on an older version, use the **Update** button or install **Jarvis-Voice-2.4.apk** from the latest release. Choose **Update** in Android. Keep Play Protect enabled. You can ignore the JSON file. It helps the 2.4 updater when the GitHub API is unavailable. A failed check now shows a retry option. Opening Settings during a check no longer prevents a new attempt when returning to Home.
+
+With Jarvis ON, open **Settings → Security & privacy**.
+
+- **Set up voice match** is optional. Verify with your phone, tap **Start**, wait for **Listening** and read each displayed digit in English. Complete three sets of six digits, then tap **Test my voice**. To remove the encrypted profile choose **Turn off & delete voice profile**. No voice samples are saved by Jarvis.
+- With matching enabled, repeat the new digits in English after “Hey Jarvis” and wait for the command prompt. You can still give commands in Tamil or Thanglish. The speaker check is experimental and can make mistakes. It checks the spoken digits only. Someone else could give a command after a successful check. Opening an app still needs phone verification.
+- **App lock** can require phone verification on return. **Private reminders** defaults to ON. A locked phone gives a generic reminder alert. Details can be heard nearby after unlocking while Jarvis stays ON. Unlock before giving commands.
+- **On-device speech only** requires a compatible Android 12+ device with installed language data and pauses optional AI answers. GitHub update checks still use the internet.
+
+## Your apps
+
+On the Jarvis home screen, tap **Apps**. Look for the name and icon, then use the **ON / OFF** radio buttons to the right. Verify an ON choice with your phone. Select **ON only** to review access. New apps start OFF. Existing selections stay in place for matching installations.
 
 Only apps marked ON are available to Jarvis voice commands. OFF revokes access and removes any custom spoken name. It does not close an app that is already running. The list shows launchable apps in the current profile. An ON choice does not allow reading messages or notifications.
 

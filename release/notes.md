@@ -1,12 +1,12 @@
-## Jarvis Voice 2.3 for Android
+Android 9+ · ARM64 · Build 8
 
-- Tap **Apps** directly on the Jarvis home screen. Find an app by name, package or spoken alias.
-- Each app has its own **ON / OFF** radio buttons. Use **ON only** to review your choices.
-- Turning an app ON requires phone verification. Turning it OFF revokes access immediately, including pending voice actions. A new app starts OFF. Matching grants from 2.2 carry over.
-- No new Android permissions. The list stays on your phone.
+Select **Jarvis-Voice-2.4.apk** and tap **Update** over the installed version. Keep Play Protect enabled. If installation is blocked or the signer differs, stop. The JSON file is for automatic checks.
 
-On **2.2**, open Jarvis and choose **Update Now**. On **2.1**, use **Update**. Keep your existing installation and Play Protect enabled. Confirm the update in Android.
+- Optional local voice match with a changing six-digit phrase and three setup samples. Say the digits in English, then use your usual Tamil, Thanglish or English command. Voice checks can make mistakes. Phone verification still protects app launches.
+- Optional App lock, private reminder alerts by default, encrypted labels, aliases, app grants and voice profile.
+- Optional on-device speech on supported phones. Unlock before speaking commands.
+- Update checks retry on failure, recover after Settings and support a backup release manifest.
 
-Android 9+ · ARM64 · Version code 7
+Start at **Turn ON → Settings → Security & privacy**. Tested with automated checks and synthetic voices. Physical phone testing is pending.
 
-APK SHA-256 `f5946f09b2d61c46106a3fb76f25db969d91ac7ae64bb8711c139f58b48fdd8c`
+APK SHA-256 · `646588d1073b16cb219ec23e91a92e9634455fb528f67b5b28b1d4e0b99e0a9e`

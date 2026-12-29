@@ -1,0 +1,14 @@
+{
+  "tag_name": "v2.4",
+  "draft": false,
+  "prerelease": false,
+  "assets": [
+    {
+      "name": "Jarvis-Voice-2.4.apk",
+      "state": "uploaded",
+      "browser_download_url": "https://github.com/hari051/jarvis-voice-releases/releases/download/v2.4/Jarvis-Voice-2.4.apk",
+      "size": 58586145,
+      "digest": "sha256:646588d1073b16cb219ec23e91a92e9634455fb528f67b5b28b1d4e0b99e0a9e"
+    }
+  ]
+}
