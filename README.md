@@ -46,4 +46,4 @@ Only apps marked ON are available to Jarvis voice commands. OFF revokes access a
 This personal build uses an on-device wake detector and Android speech services, which may process commands online. The optional AI companion is disabled by default and requires separate pairing. The automatic check contacts GitHub when you open the home screen, even with voice OFF. The request contains no voice, reminders, app list, pairing data or GitHub token. The public download is available to anyone. The signing key stays outside the repositories. Do not post credentials or private information here.
 
 Package ID · `in.hari.jarvis`  
-Signing certificate SHA-256 · `0878c9cd39e6c30d6fb55834dfabc859c280a48dedf44a9183365b958150d893`
+Signing certificate SHA-256 · `9172ccc89e155924013b435716a8701bffefc39b3fb823f9a8b7bc690b7094f0`
