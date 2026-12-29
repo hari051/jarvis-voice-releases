@@ -1,12 +1,12 @@
-## Jarvis Voice 2.2 for Android
+## Jarvis Voice 2.3 for Android
 
-- Check for a newer stable version when Jarvis opens. The prompt shows the installed version, available version and download size.
-- Choose **Later** to skip this visit or **Update Now** to start the verified update. The manual **Update** button still works.
-- Additional touch protection for important prompts. Unlock the phone before asking Jarvis to list or cancel a saved reminder. Scheduled reminders still speak aloud while locked.
-- No new Android permissions.
+- Tap **Apps** directly on the Jarvis home screen. Find an app by name, package or spoken alias.
+- Each app has its own **ON / OFF** radio buttons. Use **ON only** to review your choices.
+- Turning an app ON requires phone verification. Turning it OFF revokes access immediately, including pending voice actions. A new app starts OFF. Matching grants from 2.2 carry over.
+- No new Android permissions. The list stays on your phone.
 
-On **2.1**, tap **Update** on the main screen, then **Update** on the release screen. Otherwise open the signed APK below and choose Update. Keep your existing installation and Play Protect enabled. Automatic prompts start with the next newer stable release after installing 2.2.
+On **2.2**, open Jarvis and choose **Update Now**. On **2.1**, use **Update**. Keep your existing installation and Play Protect enabled. Confirm the update in Android.
 
-Android 9+ · ARM64 · Version code 6
+Android 9+ · ARM64 · Version code 7
 
-APK SHA-256 `f44991d41607741762301f5d07fd1e35b7f2632ce3bc1de63ab9e051bde7e2d4`
+APK SHA-256 `f5946f09b2d61c46106a3fb76f25db969d91ac7ae64bb8711c139f58b48fdd8c`

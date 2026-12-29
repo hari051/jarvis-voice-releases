@@ -18,6 +18,12 @@ Opening Jarvis checks for a newer stable APK in the background. **Later** dismis
 
 No popup appears when up to date or if the check fails. The **Update** button remains available for a manual check. Keep Play Protect on.
 
+## Your apps in 2.3
+
+On the Jarvis home screen, tap **Apps**. Look for the name and icon, then use the **ON / OFF** radio buttons to the right. Verify an ON choice with your phone. Select **ON only** to review access. New apps start OFF. Existing 2.2 selections stay in place for matching installations.
+
+Only apps marked ON are available to Jarvis voice commands. OFF revokes access and removes any custom spoken name. It does not close an app that is already running. The list shows launchable apps in the current profile. An ON choice does not allow reading messages or notifications.
+
 ## Privacy
 
 This personal build uses an on-device wake detector and Android speech services, which may process commands online. The optional AI companion is disabled by default and requires separate pairing. The automatic check contacts GitHub when you open the home screen, even with voice OFF. The request contains no voice, reminders, app list, pairing data or GitHub token. The public download is available to anyone. The signing key stays outside the repositories. Do not post credentials or private information here.
