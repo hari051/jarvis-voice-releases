@@ -1,11 +1,11 @@
-Android 9+ · ARM64 · Build 9
+Android 9+ · ARM64 · Build 10
 
-If 2.4 kept showing “Try again” on Sample 1, install **Jarvis-Voice-2.4.1.apk** over your current app. Choose **Update**, keep Play Protect on and stop if Android blocks installation.
+With YouTube already ON under Apps and the phone unlocked, say “YouTube open panu” to open YouTube without a second Jarvis fingerprint or PIN prompt. In the background tap **Open** in the Jarvis notification.
 
-1. Turn Jarvis ON. Open **Settings → Security & privacy → Set up voice match** and verify with your phone.
-2. Tap **Start**, wait for **Listening** and speak naturally in Tamil, Thanglish or English for 4–5 seconds. Do this three times. Enrollment no longer requires an exact six-digit transcript. The screen shows microphone activity, time remaining and specific retry hints.
-3. **Test my voice** and active commands still require reading a new six-digit code in English. A short pause between groups no longer ends the check early. Errors are possible. Retain phone verification for app actions.
+- **Settings → Security & privacy → Verify each YouTube open** is OFF by default, also for existing grants. Turn it ON to restore the prompt. When voice match is OFF, anyone within earshot can request opening YouTube on the unlocked phone.
+- Other apps, YouTube search and playback, first-time app permissions and any independent phone App Lock keep their checks.
+- No new permissions. Tested using simulated Android checks. Physical phone testing is pending.
 
-No additional Android permissions. Existing voice profiles can stay in place. Verified with automated checks and synthetic speech. Physical phone testing is pending.
+Choose **Jarvis-Voice-2.4.2.apk** and tap **Update**. Keep Play Protect enabled. If Android blocks the install or reports a different signing identity, stop.
 
-APK SHA-256 · `0d5e6305238aa6acf2583cb26800bd373735a0aacde3e6d02da9698a1a113ad1`
+APK SHA-256 · `f1d695462e658b0e4f09f5d3ee5f1b886e014a8de8e37b1be2b0fe5476f49d0d`

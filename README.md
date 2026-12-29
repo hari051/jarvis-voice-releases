@@ -18,14 +18,20 @@ Opening Jarvis checks for a newer stable APK in the background. **Later** dismis
 
 No popup appears when up to date or if the check fails. The **Update** button remains available for a manual check. Keep Play Protect on.
 
-## Voice setup fix in 2.4.1
+## YouTube opens in 2.4.2
 
-If the prompt is missing on an older version, use the **Update** button or install **Jarvis-Voice-2.4.1.apk** from the latest release. Choose **Update** in Android. Keep Play Protect enabled. You can ignore the JSON file. It helps the 2.4 updater when the GitHub API is unavailable. A failed check now shows a retry option. Opening Settings during a check no longer prevents a new attempt when returning to Home.
+When **Apps → YouTube** is ON and the phone is unlocked, “YouTube open panu” opens YouTube without another fingerprint or PIN prompt from Jarvis. If Jarvis is in the background, tap **Open** in its notification within 30 seconds. Other apps, YouTube searches, playback requests and first-time grants still require phone verification.
+
+**Settings → Security & privacy → Verify each YouTube open** is OFF by default, including for existing YouTube grants. Turn it ON to restore the extra check. If voice match is OFF, someone nearby could ask Jarvis to open YouTube on your unlocked phone. Separate phone or app locks remain in effect.
+
+## Voice setup
+
+If the prompt is missing on an older version, use the **Update** button or install **Jarvis-Voice-2.4.2.apk** from the latest release. Choose **Update** in Android. Keep Play Protect enabled. You can ignore the JSON file. It helps the 2.4 updater when the GitHub API is unavailable. A failed check now shows a retry option. Opening Settings during a check no longer prevents a new attempt when returning to Home.
 
 With Jarvis ON, open **Settings → Security & privacy**.
 
 - **Set up voice match** is optional. If 2.4 kept saying “Try again” at Sample 1, update and start setup again. Verify with your phone, tap **Start**, wait for **Listening** and speak naturally for 4–5 seconds in Tamil, Thanglish or English. Each sample has a six-second window. Use your own words or the example on screen. Repeat for three samples, then tap **Test my voice** and read the six digits in English. The checker now waits across brief pauses. If it mishears the digits, the “Heard” hint refers to your previous attempt. Use the new digits when retrying. You can keep an existing profile. To remove the encrypted profile choose **Turn off & delete voice profile**. No voice samples are saved by Jarvis.
-- With matching enabled, repeat the new digits in English after “Hey Jarvis” and wait for the command prompt. You can still give commands in Tamil or Thanglish. The speaker check is experimental and can make mistakes. It checks the spoken digits only. Someone else could give a command after a successful check. Opening an app still needs phone verification.
+- With matching enabled, repeat the new digits in English after “Hey Jarvis” and wait for the command prompt. You can still give commands in Tamil or Thanglish. The speaker check is experimental and can make mistakes. It checks the spoken digits only. Someone else could give a command after a successful check. Granting app access still needs phone verification.
 - **App lock** can require phone verification on return. **Private reminders** defaults to ON. A locked phone gives a generic reminder alert. Details can be heard nearby after unlocking while Jarvis stays ON. Unlock before giving commands.
 - **On-device speech only** requires a compatible Android 12+ device with installed language data and pauses optional AI answers. GitHub update checks still use the internet.
 
